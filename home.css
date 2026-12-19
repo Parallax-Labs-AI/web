@@ -5,35 +5,22 @@
   gap: clamp(24px, 5vw, 76px);
   padding: clamp(32px, 6vw, 84px) 0;
 }
+.product-banner {
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--accent-panel);
+}
+.product-banner .logo-title { font-size: clamp(2.75rem, 6vw, 5.5rem); }
 .hero-copy { display: grid; justify-items: start; gap: 22px; min-width: 0; }
 .hero-copy .actions { margin-top: 5px; }
-.announce-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 100%;
-  padding: 5px 6px 5px 12px;
-  border-radius: 999px;
-  background: var(--green-wash);
-  color: var(--accent-green);
-  font-size: .875rem;
-}
-.announce-bar a { font-weight: 700; text-underline-offset: .2em; }
-.announce-bar button, .newsroom-close {
+.newsroom-close {
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: inherit;
   cursor: pointer;
 }
-.announce-bar button {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  font-size: 1.125rem;
-  flex: none;
-}
-.announce-bar button:hover { background: var(--green-wash-hover); }
 
 .space-flight {
   position: relative;

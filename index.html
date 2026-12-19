@@ -28,17 +28,14 @@
     </header>
 
     <main>
-      <section class="home-hero" aria-labelledby="hero-title">
+      <section class="home-hero home-section product-banner" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="announce-bar" id="announce-bar">
-            <a href="current.html#parallax-2-mini">Parallax 2 Mini is available now</a>
-            <button type="button" id="announce-close" aria-label="Dismiss announcement">&times;</button>
-          </div>
-          <h1 id="hero-title" class="logo-title">AI that runs on your hardware.</h1>
-          <p class="lede">Explore the Parallax family of compact models for reasoning and coding, designed to run locally.</p>
+          <span class="badge upcoming">Coming soon</span>
+          <h1 id="hero-title" class="logo-title">Introducing Parallax 2.5 Mini</h1>
+          <p class="lede">Meet the 4B pocket powerhouse: compact local intelligence for phones, laptops, and edge devices, with instant responses and enough reasoning for everyday tasks.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="current.html">Explore Parallax 2</a>
-            <a class="btn" href="next.html">Preview Parallax 2.5</a>
+            <a class="btn btn-primary" href="next.html">Explore Parallax 2.5 Mini</a>
+            <a class="btn" href="current.html">Explore Parallax 2</a>
           </div>
         </div>
         <div class="space-flight">
@@ -49,17 +46,18 @@
 
       <section class="home-section app-launch" id="parallax-app" aria-labelledby="app-launch-title">
         <div class="app-launch-copy">
-          <h2 class="section-title" id="app-launch-title">Parallax App is here</h2>
-          <p>Parallax App runs inference on your own hardware for fast responses and private local processing.</p>
+          <h2 class="section-title" id="app-launch-title">Parallax App v0.7.3 is here</h2>
+          <p>The latest update brings hands-free voice conversations, image support, runtime updates, and performance improvements to local AI.</p>
           <ul class="app-launch-features">
-            <li><strong>Squadron (BETA)</strong> runs multiple agents in parallel.</li>
-            <li><strong>Agent mode</strong> is for coding projects. Use <strong>Chat mode</strong> for everyday questions, writing, and everything else.</li>
-            <li><strong>Customize the interface</strong> to suit how you work.</li>
-            <li><strong>Automatic runtime and model management</strong> means less to set up by hand.</li>
+            <li><strong>Voice Mode</strong> supports turn-by-turn and True Continuous conversations, with interruption built in.</li>
+            <li><strong>Images and vision</strong> let you attach or paste images, preview them in chat, and use vision models.</li>
+            <li><strong>Runtime updates</strong> install new llama.cpp releases from Settings, with CUDA support.</li>
+            <li><strong>Faster performance</strong> comes from quicker model loading and message virtualization for long chats.</li>
+            <li><strong>More tools and control</strong> include a weather tool, context compacting, improved web search, and unified composer toggles.</li>
           </ul>
-          <a class="btn btn-primary" href="https://github.com/Parallax-Labs-AI/app/releases/latest">Download</a>
+          <a class="btn btn-primary" href="https://github.com/Parallax-Labs-AI/app/releases/latest">Download v0.7.3</a>
         </div>
-        <img class="app-launch-screenshot" src="parallax-app-screenshot.png" alt="Parallax App in Chat mode with Agent mode available at the top and Parallax 2 Mini selected." width="1182" height="822" loading="lazy">
+        <img class="app-launch-screenshot" src="07.png" alt="Parallax App showing Chat and Mechanic modes with Parallax 2.5 Mini selected." width="1442" height="982" loading="lazy">
       </section>
 
       <section class="home-section" id="models" aria-labelledby="models-title">
@@ -78,10 +76,10 @@
           <article class="family-column future">
             <header class="family-col-header">
               <h3><a href="next.html">Parallax 2.5 Family</a></h3>
-              <span class="badge upcoming">Coming soon</span>
+              <span class="badge upcoming">Rolling out</span>
             </header>
             <ul class="family-list">
-              <li>Parallax 2.5 Mini</li>
+              <li>Parallax 2.5 Mini <a class="badge available" href="https://hf.co/parallaxlabs/parallax-2.5-mini" target="_blank" rel="noopener">Available now</a></li>
               <li>Parallax 2.5</li>
               <li>Parallax 2.5 Plus</li>
               <li>Parallax 2.5 Pro</li>
@@ -184,11 +182,15 @@
     <div class="newsroom-content">
       <article class="news-article" id="parallax-app-launch-news">
         <div class="news-date"><time datetime="2026-11-27">November 27, 2026</time></div>
-        <h3 class="news-title">Parallax App is available now</h3>
+        <h3 class="news-title">Parallax App v0.7.3: Voice, images, and more</h3>
         <div class="news-body">
-          <p>Parallax App brings fast, private local inference to the desktop. Use <strong>Chat mode</strong> for everyday questions and writing, or switch to <strong>Agent mode</strong> for coding projects.</p>
-          <p>With <strong>Squadron (BETA)</strong>, multiple agents can work in parallel. You can customize the interface, and the app manages runtimes and models automatically so there’s less to configure by hand.</p>
-          <p><a class="btn btn-primary" href="https://github.com/Parallax-Labs-AI/app/releases/latest">Download Parallax App</a></p>
+          <p>Parallax App v0.7.3 brings faster, more capable local AI to the desktop.</p>
+          <p><strong>Voice Mode</strong> adds turn-by-turn conversations and True Continuous, fully hands-free mode. Talk naturally, interrupt the AI, and let the app detect, record, transmit, and respond without tapping. It uses whisper.cpp for local speech-to-text and the Web Speech API for speech.</p>
+          <p><strong>Multimodal / Images</strong> lets you attach images with a button or Ctrl+V, preview them in chat, and use vision models with automatic multimodal message formatting.</p>
+          <p><strong>Runtime & Updates</strong> checks for and installs new llama.cpp releases directly from Settings, including dynamic CUDA downloads and corrected cudart DLL merging.</p>
+          <p><strong>Performance, tools, and UI/UX</strong> include faster model loading, message virtualization, a free wttr.in weather tool available to all models, context compacting from the context wheel, web search only when current info is explicitly requested, unified composer toggles, solid popovers and pickers, a rounded Windows taskbar icon, and a recording indicator with a timer.</p>
+          <p>Fixes include image-only messages, Whisper.cpp binary discovery across releases, and accurate runtime version reporting.</p>
+          <p><a class="btn btn-primary" href="https://github.com/Parallax-Labs-AI/app/releases/latest">Download Parallax App v0.7.3</a></p>
         </div>
       </article>
 
@@ -259,10 +261,6 @@
   <script>
     const newsroom = document.getElementById('newsroom');
     document.getElementById('newsroom-open').addEventListener('click', () => newsroom.showModal());
-    document.getElementById('announce-close').addEventListener('click', () => {
-      document.getElementById('announce-bar').remove();
-      document.querySelector('.hero-copy .btn-primary').focus();
-    });
   </script>
 </body>
 </html>
