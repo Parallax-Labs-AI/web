@@ -40,7 +40,7 @@
     ' ': ['000', '000', '000', '000', '000'],
     2: ['110', '001', '010', '100', '111'],
     '.': ['000', '000', '000', '000', '110'],
-    5: ['111', '100', '110', '001', '110'],
+    6: ['011', '100', '111', '101', '111'],
     1: ['010', '110', '010', '010', '111'],
   };
 
@@ -51,7 +51,7 @@
 
   function drawLabel() {
     spriteCtx.fillStyle = '#f1f5ff';
-    Array.from('PARALLAX 2.5').forEach((letter, index) => {
+    Array.from('PARALLAX 2.6').forEach((letter, index) => {
       glyphs[letter]?.forEach((row, y) => {
         for (let x = 0; x < row.length; x++) {
           if (row[x] === '1') spriteCtx.fillRect(30 + index * 8 + x * 2, 26 + y * 2, 2, 2);

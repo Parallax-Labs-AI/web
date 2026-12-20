@@ -33,6 +33,7 @@
   padding: clamp(18px, 3vw, 30px);
 }
 .model-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.model-showcase > #mini-26 { grid-column: 1 / -1; scroll-margin-top: 20px; }
 .model-card.active, .model-card.featured { background: var(--accent-panel); border-color: var(--accent-line); }
 .model-header {
   display: flex;

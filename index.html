@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="theme.js"></script>
   <title>Parallax Labs</title>
-  <meta name="description" content="Explore local AI models and tools for reasoning and coding from Parallax Labs.">
+  <meta name="description" content="Meet Parallax 2.6 Mini and explore local AI models and tools for reasoning and coding from Parallax Labs.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700;800&display=swap" rel="stylesheet">
@@ -30,35 +30,35 @@
     <main>
       <section class="home-hero home-section product-banner" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <span class="badge upcoming">Coming soon</span>
-          <h1 id="hero-title" class="logo-title">Introducing Parallax 2.5 Mini</h1>
-          <p class="lede">Meet the 4B pocket powerhouse: compact local intelligence for phones, laptops, and edge devices, with instant responses and enough reasoning for everyday tasks.</p>
+          <span class="badge available">Available now</span>
+          <h1 id="hero-title" class="logo-title">Introducing Parallax 2.6 Mini</h1>
+          <p class="lede">Get more natural conversations and better instruction following, right on your device. Choose from seven versions of 2.6 Mini in Parallax App v0.9.0.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="next.html">Explore Parallax 2.5 Mini</a>
-            <a class="btn" href="current.html">Explore Parallax 2</a>
+            <a class="btn btn-primary" href="next.html#mini-26">Explore Parallax 2.6 Mini</a>
+            <a class="btn" href="#parallax-app">Get the app</a>
           </div>
         </div>
         <div class="space-flight">
-          <canvas id="space-flight" width="288" height="180" role="img" aria-label="Pixel-art rocket labeled PARALLAX 2.5 flying through stars with its thrusters firing."></canvas>
+          <canvas id="space-flight" width="288" height="180" role="img" aria-label="Pixel-art rocket labeled PARALLAX 2.6 flying through stars with its thrusters firing."></canvas>
           <button class="space-flight-toggle" id="space-flight-toggle" type="button" hidden>Pause animation</button>
         </div>
       </section>
 
-      <section class="home-section app-launch" id="parallax-app" aria-labelledby="app-launch-title">
-        <div class="app-launch-copy">
-          <h2 class="section-title" id="app-launch-title">Parallax App v0.7.3 is here</h2>
-          <p>The latest update brings hands-free voice conversations, image support, runtime updates, and performance improvements to local AI.</p>
-          <ul class="app-launch-features">
-            <li><strong>Voice Mode</strong> supports turn-by-turn and True Continuous conversations, with interruption built in.</li>
-            <li><strong>Images and vision</strong> let you attach or paste images, preview them in chat, and use vision models.</li>
-            <li><strong>Runtime updates</strong> install new llama.cpp releases from Settings, with CUDA support.</li>
-            <li><strong>Faster performance</strong> comes from quicker model loading and message virtualization for long chats.</li>
-            <li><strong>More tools and control</strong> include a weather tool, context compacting, improved web search, and unified composer toggles.</li>
-          </ul>
-          <a class="btn btn-primary" href="https://github.com/Parallax-Labs-AI/app/releases/latest">Download v0.7.3</a>
-        </div>
-        <img class="app-launch-screenshot" src="07.png" alt="Parallax App showing Chat and Mechanic modes with Parallax 2.5 Mini selected." width="1442" height="982" loading="lazy">
-      </section>
+<section class="home-section app-launch" id="parallax-app" aria-labelledby="app-launch-title">
+  <div class="app-launch-copy">
+    <h2 class="section-title" id="app-launch-title">Parallax App v0.9.0 is here</h2>
+    <p>Meet Parallax Pilot and Parallax 2.6 Mini. A smarter, more conversational AI that can now operate a computer of its own, right on your device.</p>
+    <ul class="app-launch-features">
+      <li><strong>Parallax Pilot</strong> gives your AI its own Linux desktop to browse the web, use applications, and complete multi-step tasks.</li>
+      <li><strong>Parallax 2.6 Mini</strong> brings greater intelligence, more natural conversations, and improved instruction following.</li>
+      <li><strong>Live desktop previews</strong> let you watch Pilot work in real time, take control whenever needed, and hand it back to the AI.</li>
+      <li><strong>Persistent agent conversations</strong> let you set long-term goals, provide follow-up instructions, and resume work across sessions.</li>
+      <li><strong>Improved model management</strong> adds seven GGUF variants for 2.6 Mini, shared vision support, and more reliable model detection.</li>
+    </ul>
+    <a class="btn btn-primary" href="https://github.com/Parallax-Labs-AI/app/releases/latest">Download v0.9.0</a>
+  </div>
+  <img class="app-launch-screenshot" src="09.png" alt="Parallax App v0.9.0 showing Chat and Mechanic modes with Parallax 2.6 Mini selected." width="1442" height="982" loading="lazy">
+</section>
 
       <section class="home-section" id="models" aria-labelledby="models-title">
         <h2 class="section-title" id="models-title">Our Models</h2>
@@ -79,6 +79,7 @@
               <span class="badge upcoming">Rolling out</span>
             </header>
             <ul class="family-list">
+              <li>Parallax 2.6 Mini <a class="badge available" href="next.html#mini-26">Available now</a></li>
               <li>Parallax 2.5 Mini <a class="badge available" href="https://hf.co/parallaxlabs/parallax-2.5-mini" target="_blank" rel="noopener">Available now</a></li>
               <li>Parallax 2.5</li>
               <li>Parallax 2.5 Plus</li>
@@ -93,7 +94,7 @@
         <div class="tools-grid">
           <article class="tool-card">
             <h3>Parallax Pilot</h3>
-            <p>See how a Parallax agent works through a coding task in the interactive demo.</p>
+            <p>Give Pilot a goal and watch it work on its own Linux desktop. Take control at any time.</p>
             <a class="btn" href="pilot.html">Open Pilot</a>
           </article>
           <article class="tool-card">
@@ -107,64 +108,6 @@
           <div><h3>Intelligent Delegation</h3><p>The commander model automatically breaks down complex prompts into smaller, manageable tasks and assigns them to the most suitable sub-agents in the swarm.</p></div>
           <div><h3>Maximized Efficiency</h3><p>By distributing the workload across parallel agents, Squadron minimizes latency and maximizes throughput, turning your local machine into a mini supercomputer.</p></div>
         </div>
-      </section>
-
-      <section class="home-section" id="benchmarks" aria-labelledby="benchmarks-title">
-        <h2 class="section-title" id="benchmarks-title">Parallax 2 Mini benchmarks</h2>
-        <div class="benchmark-grid">
-          <article class="benchmark-card" aria-labelledby="cruxeval-title">
-            <h3 id="cruxeval-title">CRUXEval Output</h3>
-            <p class="benchmark-meta">Predict the output of code · 800 tasks</p>
-            <dl class="benchmark-scores">
-              <div>
-                <dt>Pass@1</dt>
-                <dd>59.25%</dd>
-              </div>
-              <div>
-                <dt>Pass@10</dt>
-                <dd>82.75%</dd>
-              </div>
-            </dl>
-            <p class="benchmark-note">Pass@1 estimates the chance of a correct result in one attempt. Pass@10 estimates the chance of at least one correct result in ten attempts.</p>
-          </article>
-          <article class="benchmark-card" aria-labelledby="mmlu-title">
-            <h3 id="mmlu-title">MMLU-Pro</h3>
-            <p class="benchmark-meta">General and STEM knowledge · 12,032 questions</p>
-            <dl class="benchmark-scores">
-              <div>
-                <dt>Overall accuracy</dt>
-                <dd>65.81%</dd>
-              </div>
-            </dl>
-            <p class="benchmark-note">Exact-match scoring with 10 answer choices per question and no examples in the prompt (zero-shot).</p>
-          </article>
-        </div>
-        <details class="benchmark-breakdown">
-          <summary>MMLU-Pro scores by subject <span>14 subjects</span></summary>
-          <div class="benchmark-table-wrap">
-            <table class="benchmark-table" aria-label="MMLU-Pro scores by subject">
-              <thead>
-                <tr><th scope="col">Subject</th><th scope="col">Questions</th><th scope="col">Score</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Math</th><td>1,351</td><td>88.90%</td></tr>
-                <tr><th scope="row">Business</th><td>789</td><td>77.74%</td></tr>
-                <tr><th scope="row">Biology</th><td>717</td><td>70.71%</td></tr>
-                <tr><th scope="row">Chemistry</th><td>1,132</td><td>84.81%</td></tr>
-                <tr><th scope="row">Economics</th><td>844</td><td>62.56%</td></tr>
-                <tr><th scope="row">Physics</th><td>1,299</td><td>81.45%</td></tr>
-                <tr><th scope="row">Psychology</th><td>798</td><td>55.01%</td></tr>
-                <tr><th scope="row">Computer Science</th><td>410</td><td>66.59%</td></tr>
-                <tr><th scope="row">Health</th><td>818</td><td>49.51%</td></tr>
-                <tr><th scope="row">Other</th><td>924</td><td>47.51%</td></tr>
-                <tr><th scope="row">Philosophy</th><td>499</td><td>45.09%</td></tr>
-                <tr><th scope="row">Engineering</th><td>969</td><td>68.83%</td></tr>
-                <tr><th scope="row">History</th><td>381</td><td>34.38%</td></tr>
-                <tr><th scope="row">Law</th><td>1,101</td><td>32.70%</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
       </section>
     </main>
 
@@ -180,6 +123,33 @@
       <form method="dialog"><button class="newsroom-close" autofocus>Close</button></form>
     </header>
     <div class="newsroom-content">
+      <article class="news-article" id="parallax-2-6-mini-news">
+        <div class="news-date"><time datetime="2026-12-20">December 20, 2026</time></div>
+        <h3 class="news-title">Parallax 2.6 Mini is here</h3>
+        <div class="news-body">
+          <p>Parallax 2.6 Mini follows instructions more closely and makes follow-up conversations feel more natural. In Parallax App v0.9.0, you can choose from seven GGUF variants to fit your device.</p>
+          <p><a href="next.html#mini-26">Explore Parallax 2.6 Mini</a></p>
+        </div>
+      </article>
+
+      <article class="news-article" id="parallax-2-5-mini-news">
+        <div class="news-date"><time datetime="2026-12-19">December 19, 2026</time></div>
+        <h3 class="news-title">Parallax 2.5 Mini is available now</h3>
+        <div class="news-body">
+          <p>Our first release in the 2.5 family brings a 4 billion parameter model to phones, laptops, and edge devices. Run it locally to draft a message, explain a code snippet, or automate a routine task.</p>
+          <p><a href="https://hf.co/parallaxlabs/parallax-2.5-mini">Get Parallax 2.5 Mini on Hugging Face</a></p>
+        </div>
+      </article>
+
+      <article class="news-article" id="parallax-2-5-family-news">
+        <div class="news-date"><time datetime="2026-12-18">December 18, 2026</time></div>
+        <h3 class="news-title">Introducing the Parallax 2.5 family</h3>
+        <div class="news-body">
+          <p>The Parallax 2.5 family starts with the compact 4B Mini and extends to the 27B Pro. Mini will launch first, with Parallax 2.5, Plus, and Pro to follow.</p>
+          <p><a href="next.html">Meet the 2.5 family</a></p>
+        </div>
+      </article>
+
       <article class="news-article" id="parallax-app-launch-news">
         <div class="news-date"><time datetime="2026-11-27">November 27, 2026</time></div>
         <h3 class="news-title">Parallax App v0.7.3: Voice, images, and more</h3>

@@ -4,323 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="theme.js"></script>
-<title>Parallax Pilot — Autonomous AI Teammates</title>
-<meta name="description" content="Parallax Pilot is a local AI agent that can start work before you send a prompt and work alongside teammates you can message directly.">
+<title>Parallax Pilot — Local AI Desktop Agent</title>
+<meta name="description" content="Parallax Pilot uses a Linux desktop on your device to browse the web and work in apps. Watch live and take control at any time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="product.css">
 <style>
-  /* ── PILOT GUI DEMO ── */
-  .demo-wrapper {
-    display: flex;
-    flex-direction: column;
+  .pilot-screenshot {
+    display: block;
     width: 100%;
-  }
-  .demo-disclaimer {
-    font-size: 11px;
-    color: var(--accent-amber);
-    border: 1px dashed rgba(251, 191, 36, 0.4);
-    padding: 12px 16px;
-    margin-bottom: 24px;
-    background: rgba(251, 191, 36, 0.05);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  
-  .gui-window {
-    background: #0c1420;
+    max-width: 1182px;
+    height: auto;
+    margin: 0 auto;
     border: 1px solid var(--line);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.8);
-    display: flex;
-    flex-direction: column;
-    height: 520px;
-    overflow: hidden;
-    position: relative;
-  }
-  
-  .gui-titlebar {
-    background: #182538;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    color: var(--text-dim2);
-    z-index: 2;
-  }
-  .gui-dots { display: flex; gap: 8px; }
-  .gui-dot { width: 10px; height: 10px; border-radius: 50%; background: #333; }
-  .gui-dot.red { background: #ef4444; }
-  .gui-dot.yellow { background: #fbbf24; }
-  .gui-dot.green { background: #4ade80; }
-  
-  .gui-body {
-    display: flex;
-    flex: 1;
-    overflow: hidden;
-    position: relative;
-  }
-  
-  .gui-sidebar {
-    width: 240px;
-    background: #101b2b;
-    border-right: 1px solid var(--line);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    z-index: 2;
-  }
-  .gui-nav-item {
-    padding: 8px 12px;
-    font-size: 12px;
-    color: var(--text-dim2);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    transition: all 0.2s;
-    border-left: 2px solid transparent;
-  }
-  .gui-nav-item:hover { background: rgba(255,255,255,0.03); color: var(--text); }
-  .gui-nav-item.active {
-    background: rgba(74, 222, 128, 0.05);
-    color: var(--accent-green);
-    border-left-color: var(--accent-green);
-  }
-  
-  .gui-file-tree {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    font-size: 11px;
-    color: var(--text-dim2);
-    flex: 1;
-    overflow-y: auto;
-  }
-  .gui-file-item {
-    padding: 4px 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .gui-file-item i { font-size: 10px; opacity: 0.5; }
-  .gui-file-item.new { color: var(--accent-green); animation: fadeIn 0.5s; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
-  
-  .gui-model-info {
-    margin-top: auto; padding: 12px; border-top: 1px solid var(--line); 
-    font-size: 10px; color: var(--text-dimmer);
-  }
-  
-  .gui-main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg);
-    z-index: 1;
-  }
-  
-  .gui-chat {
-    flex: 1;
-    padding: 24px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    font-size: 13px;
-  }
-  
-  .chat-msg {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    max-width: 95%;
-    animation: slideUp 0.3s var(--ease);
-  }
-  @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  
-  .chat-msg.user { align-self: flex-end; align-items: flex-end; }
-  .chat-msg.agent { align-self: flex-start; }
-  
-  .chat-bubble {
-    padding: 12px 16px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-  }
-  .chat-msg.user .chat-bubble {
-    background: var(--line-bright);
-    color: var(--text);
-    border-right: 2px solid var(--text);
-  }
-  .chat-msg.agent .chat-bubble {
-    background: #172639;
-    border: 1px solid var(--line);
-    border-left: 2px solid var(--accent-green);
-    color: var(--text-dim2);
-  }
-  
-  .thinking {
-    color: var(--accent-amber);
-    font-style: italic;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  
-  .tool-call {
-    margin-top: 8px;
-    background: #101b2b;
-    border: 1px solid var(--line);
-    padding: 12px;
-    font-size: 11px;
-    font-family: var(--mono);
-    width: 100%;
-    animation: slideUp 0.3s;
-  }
-  .tool-header {
-    color: var(--accent-amber);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-weight: 700;
-  }
-  .tool-body { color: var(--text-dimmer); white-space: pre-wrap; }
-  .tool-body.success { color: var(--accent-green); }
-
-  /* Simulated Code Editor Overlay inside GUI */
-  .gui-code-editor {
-    position: absolute;
-    top: 0; right: 0; bottom: 0; left: 240px;
-    background: #0c1420;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    transform: translateY(100%);
-    transition: transform 0.4s var(--ease);
-    border-left: 1px solid var(--line);
-  }
-  .gui-code-editor.open { transform: translateY(0); }
-  .editor-header {
-    padding: 8px 16px;
-    background: #182538;
-    border-bottom: 1px solid var(--line);
-    font-size: 11px;
-    color: var(--text-dim2);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .editor-close { cursor: pointer; color: var(--text-dimmer); }
-  .editor-close:hover { color: var(--text); }
-  .editor-body {
-    padding: 16px;
-    font-size: 12px;
-    color: var(--text-dim2);
-    overflow-y: auto;
-    flex: 1;
-    white-space: pre;
-    line-height: 1.5;
-  }
-  .editor-body .line-num { color: var(--line-bright); margin-right: 16px; user-select: none; }
-  .editor-body .kw { color: #c678dd; }
-  .editor-body .str { color: #98c379; }
-  .editor-body .fn { color: #61afef; }
-  .editor-body .cm { color: var(--text-dimmer); }
-
-  .gui-input-area {
-    padding: 16px;
-    border-top: 1px solid var(--line);
-    background: #101b2b;
-    z-index: 2;
-  }
-  .gui-input-box {
-    background: var(--bg);
-    border: 1px solid var(--line-bright);
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--text-dim2);
-    font-size: 13px;
-    position: relative;
-  }
-  .gui-input-box input {
-    background: transparent; border: none; outline: none;
-    color: var(--text); font-family: var(--mono); font-size: 13px; width: 100%;
-  }
-  .gui-send-btn {
-    color: var(--accent-green); cursor: pointer; transition: 0.2s;
-  }
-  .gui-send-btn:hover { text-shadow: 0 0 10px var(--accent-green); }
-
-  /* ── TERMINAL PREVIEW ── */
-  .terminal {
-    background: #0c1420;
-    border: 1px solid var(--line);
-    overflow: hidden;
-    font-family: var(--mono);
-    font-size: 13px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    height: 400px;
-    display: flex;
-    flex-direction: column;
-  }
-  .term-header {
-    background: #182538; padding: 10px 16px; border-bottom: 1px solid var(--line);
-    display: flex; gap: 8px; align-items: center;
-    flex-shrink: 0;
-  }
-  .term-dot { width: 10px; height: 10px; border-radius: 50%; background: #333; }
-  .term-body { 
-    padding: 24px; 
-    color: var(--text-dim2); 
-    line-height: 1.8; 
-    overflow-y: auto; 
-    flex: 1;
-  }
-  .term-prompt { color: var(--accent-green); }
-  .term-cmd { color: var(--text); }
-  .term-out { color: var(--text-dimmer); }
-  .term-success { color: var(--accent-green); }
-  .term-cursor {
-    display: inline-block; width: 8px; height: 15px; background: var(--text);
-    vertical-align: text-bottom; animation: blink 1s step-end infinite;
-  }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-  /* ── MOBILE ── */
-  @media (max-width: 768px) {
-    
-    .gui-sidebar { display: none; }
-    .gui-code-editor { left: 0; }
-    .gui-window { height: 450px; }
-    .gui-chat { padding: 16px; }
-    .term-body { padding: 16px; font-size: 12px; }
+    border-radius: var(--radius);
   }
 
-  .gui-window, .terminal { border-radius: var(--radius); }
-  .demo-disclaimer, .gui-input-box, .chat-bubble, .tool-call { border-radius: 12px; }
-  .gui-window, .terminal {
-    --bg: #0e1928;
-    --text: #edf4ff;
-    --text-dim2: #c2d0e2;
-    --text-dimmer: #aabbd0;
-    --line: #2a3b50;
-    --line-bright: #425d7b;
-    --accent-green: #8bd8ac;
-    color: var(--text);
-    color-scheme: dark;
+  .pilot-team {
+    padding: clamp(24px, 5vw, 56px);
+    border-radius: var(--radius);
+    background: var(--accent-wash);
   }
+  .pilot-team .section-heading { margin-top: 16px; }
 </style>
 </head>
 <body class="product">
@@ -336,117 +45,58 @@
     </header>
 
     <main class="hero">
-      <div class="badge upcoming">Coming soon</div>
+      <div class="badge available">Available now</div>
       <h1 class="logo-title">Parallax Pilot</h1>
       <p class="lede">
-        Parallax Pilot is a local AI agent that can start work before you send a prompt. Run multiple Pilot teammates so they can message each other, share findings, and work on different parts of a project in parallel. You can message any teammate directly to ask for an update or change its priorities.
+        Give Pilot a goal in Parallax App v0.9.0. It can browse the web and use apps on its own Linux desktop, right on your device. Watch it work live, send follow-up instructions, or take control at any time.
       </p>
       <div class="actions">
-        <button class="btn btn-primary" onclick="alert('The Parallax Pilot waitlist is currently closed.')"><i class="fa-solid fa-envelope"></i> Join Waitlist</button>
+        <a class="btn btn-primary" href="https://github.com/Parallax-Labs-AI/app/releases/latest"><i class="fa-solid fa-download" aria-hidden="true"></i> Download Parallax App</a>
         <a href="index.html" class="btn">Explore Parallax Labs</a>
       </div>
     </main>
 
-    <!-- PILOT GUI DEMO -->
-    <section class="section">
-      <h2 class="section-title">A Pilot team at work</h2>
-      <div class="demo-wrapper">
-        
-        <div class="demo-disclaimer">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>Simulated preview of teammates starting a task and coordinating in a shared workspace.</span>
-        </div>
+    <section class="section" aria-labelledby="pilot-desktop">
+      <h2 class="section-title" id="pilot-desktop">Pilot’s live desktop</h2>
+      <a href="pilot01.png">
+        <img class="pilot-screenshot" src="pilot01.png" width="1182" height="822" alt="View full-size screenshot of Parallax Pilot’s goal prompt beside a live Linux desktop and the Take control button.">
+      </a>
+    </section>
 
-        <div class="gui-window" id="guiWindow">
-          <div class="gui-titlebar">
-            <div class="gui-dots">
-              <div class="gui-dot red"></div>
-              <div class="gui-dot yellow"></div>
-              <div class="gui-dot green"></div>
-            </div>
-            <span>Parallax Pilot — ~/projects/my-app</span>
-            <i class="fa-solid fa-xmark" style="opacity: 0.5;"></i>
-          </div>
-          
-          <div class="gui-body">
-            <div class="gui-sidebar">
-              <div class="gui-nav-item active"><i class="fa-solid fa-comments"></i> Team chat</div>
-              <div class="gui-nav-item"><i class="fa-solid fa-folder-tree"></i> Workspace</div>
-              <div class="gui-nav-item"><i class="fa-solid fa-clock-rotate-left"></i> History</div>
-              <div class="gui-nav-item"><i class="fa-solid fa-gear"></i> Settings</div>
-              
-              <div class="gui-file-tree" id="fileTree">
-                <div style="padding: 4px 8px; opacity: 0.5;"><i class="fa-solid fa-folder"></i> my-app</div>
-                <div class="gui-file-item" style="margin-left: 12px;"><i class="fa-regular fa-file-code"></i> app.py</div>
-                <div class="gui-file-item" style="margin-left: 12px;"><i class="fa-regular fa-file-code"></i> requirements.txt</div>
-                <!-- New files injected here -->
-              </div>
-
-              <div class="gui-model-info">
-                MODEL: PARALLAX MINI<br>CONTEXT: 1M TOKENS
-              </div>
-            </div>
-            
-            <div class="gui-main">
-              <div class="gui-chat" id="demoChat">
-                <!-- Chat messages injected via JS -->
-              </div>
-              <div class="gui-input-area">
-                <div class="gui-input-box">
-                  <span style="color: var(--accent-green);">❯</span>
-                  <input type="text" aria-label="Simulated team message" readonly placeholder="Message a teammate…">
-                  <i class="fa-solid fa-paper-plane gui-send-btn"></i>
-                </div>
-              </div>
-            </div>
-
-            <!-- Simulated Code Editor Overlay -->
-            <div class="gui-code-editor" id="codeEditor">
-              <div class="editor-header">
-                <span><i class="fa-regular fa-file-code"></i> test_empty_state.py</span>
-                <span class="editor-close" onclick="document.getElementById('codeEditor').classList.remove('open')"><i class="fa-solid fa-xmark"></i></span>
-              </div>
-              <div class="editor-body">
-<span class="line-num">1</span><span class="kw">from</span> app <span class="kw">import</span> render_tasks
-<span class="line-num">2</span>
-<span class="line-num">3</span><span class="kw">def</span> <span class="fn">test_empty_state</span>():
-<span class="line-num">4</span>    <span class="kw">assert</span> render_tasks([]) == <span class="str">"No tasks yet."</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
+    <section class="section pilot-team" aria-labelledby="pilot-team-title">
+      <span class="badge upcoming">Coming soon</span>
+      <h2 class="section-heading" id="pilot-team-title">Multiple Pilot teammates on one project</h2>
+      <p class="section-sub">Pilot teammates will be able to split up tasks, share findings, and hand work off to each other. For example, one teammate could fix a bug while another writes a test for it. You’ll be able to message either one directly.</p>
     </section>
 
     <!-- FEATURES GRID -->
     <section class="section">
-      <h2 class="section-title">What Pilot teammates can do</h2>
+      <h2 class="section-title">What Pilot can do today</h2>
       <div class="features-grid">
         <div class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
-          <h3 class="feature-title">Get started on their own</h3>
-          <p class="feature-desc">Pilot can take the first step on work in your workspace before you send a chat message.</p>
+          <div class="feature-icon"><i class="fa-solid fa-desktop"></i></div>
+          <h3 class="feature-title">Use a Linux desktop</h3>
+          <p class="feature-desc">Pilot can open apps and browse the web on its own desktop to work toward your goal.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-people-group"></i></div>
-          <h3 class="feature-title">Work together</h3>
-          <p class="feature-desc">Teammates can message each other, divide tasks, and hand off work. One can make a change while another writes tests.</p>
+          <div class="feature-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+          <h3 class="feature-title">Hand you control</h3>
+          <p class="feature-desc">Watch Pilot work in the live preview. Select Take control to step in, then hand the desktop back to Pilot.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><i class="fa-solid fa-comments"></i></div>
-          <h3 class="feature-title">Hear from you directly</h3>
-          <p class="feature-desc">Message a specific teammate to ask what it’s doing, share context, or steer the work already in progress.</p>
+          <h3 class="feature-title">Follow your updates</h3>
+          <p class="feature-desc">Send a message while Pilot works to add context or change direction.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
           <h3 class="feature-title">Read across a codebase</h3>
-          <p class="feature-desc">Parallax Mini models give Pilot up to 1 million tokens of context for working across files in a project.</p>
+          <p class="feature-desc">Pilot can work across project files with a 262K-token context window today. Later revisions will expand it to 1M tokens.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
           <h3 class="feature-title">Use workspace tools</h3>
-          <p class="feature-desc">Teammates can read and edit files, run commands, and use web search when a task calls for it.</p>
+          <p class="feature-desc">Pilot can read and edit files, run commands, and use web search when a task calls for it.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
@@ -455,130 +105,6 @@
         </div>
       </div>
     </section>
-
-    <!-- TERMINAL -->
-    <section class="section" style="border-bottom: none; padding-bottom: 120px;">
-      <h2 class="section-title">Sample activity log</h2>
-      <div class="terminal" id="terminalWindow">
-        <div class="term-header">
-          <div class="term-dot"></div>
-          <div class="term-dot"></div>
-          <div class="term-dot"></div>
-        </div>
-        <div class="term-body" id="terminalBody">
-          <!-- Content injected via JS -->
-        </div>
-      </div>
-    </section>
   </div>
-
-<script>
-const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-
-const demoChat = document.getElementById('demoChat');
-const fileTree = document.getElementById('fileTree');
-const codeEditor = document.getElementById('codeEditor');
-
-const teamMessages = [
-  ['Planner', 'I spotted an empty-list bug in the task tracker and started checking it. Builder, can you handle the fix? Reviewer, could you cover the test?'],
-  ['Builder', 'I’ll update the empty state. Reviewer, I’ll share the change when it’s ready.'],
-  ['Reviewer', 'I’ll write a test for the empty list while you work on the fix.'],
-  ['You', '@Reviewer Can you also check that existing tasks still render?'],
-  ['Reviewer', 'Yes. The new test covers the empty list, and I confirmed existing tasks still render.'],
-];
-
-async function runGUIDemo() {
-  for (const [speaker, message] of teamMessages) {
-    await sleep(950);
-    const row = document.createElement('div');
-    row.className = speaker === 'You' ? 'chat-msg user' : 'chat-msg agent';
-    const bubble = document.createElement('div');
-    bubble.className = 'chat-bubble';
-    const name = document.createElement('strong');
-    name.textContent = speaker;
-    bubble.append(name, document.createElement('br'), message);
-    row.appendChild(bubble);
-    demoChat.appendChild(row);
-    demoChat.scrollTop = demoChat.scrollHeight;
-  }
-
-  const newFile = document.createElement('div');
-  newFile.className = 'gui-file-item new';
-  newFile.style.marginLeft = '12px';
-  newFile.textContent = 'test_empty_state.py';
-  fileTree.appendChild(newFile);
-
-  await sleep(1500);
-  codeEditor.classList.add('open');
-}
-
-const guiObserver = new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting) {
-    runGUIDemo();
-    guiObserver.disconnect();
-  }
-}, { threshold: 0.5 });
-
-guiObserver.observe(document.getElementById('guiWindow'));
-
-
-// ── 6. TERMINAL TYPEWRITER ──
-const termBody = document.getElementById('terminalBody');
-const termLines = [
-  { text: '[Planner] Started checking the task tracker.', class: 'term-cmd', typeSpeed: 16 },
-  { text: '[Planner to Builder] Fix the empty-list state.', class: 'term-out', typeSpeed: 15 },
-  { text: '[Planner to Reviewer] Add an empty-state test.', class: 'term-out', typeSpeed: 15 },
-  { text: '[You to Reviewer] Check that existing tasks still render.', class: 'term-cmd', typeSpeed: 16 },
-  { text: '[Builder] Updated the empty state.', class: 'term-success', typeSpeed: 15 },
-  { text: '[Reviewer] Empty and populated list checks passed.', class: 'term-success', typeSpeed: 15 }
-];
-
-async function runTerminalDemo() {
-  await sleep(500);
-  
-  for (let i = 0; i < termLines.length; i++) {
-    const line = termLines[i];
-    const div = document.createElement('div');
-    div.className = line.class;
-    termBody.appendChild(div);
-    
-    // Type out this line
-    await new Promise(resolve => {
-      let charI = 0;
-      const text = line.text;
-      function typeChar() {
-        if (charI < text.length) {
-          div.innerHTML += text.charAt(charI).replace('\n', '<br>');
-          charI++;
-          // Randomize speed slightly for realism
-          const speed = line.typeSpeed + (Math.random() * 20 - 10);
-          setTimeout(typeChar, Math.max(5, speed));
-        } else {
-          resolve();
-        }
-      }
-      typeChar();
-    });
-    
-    // Pause between lines
-    await sleep(400);
-    termBody.scrollTop = termBody.scrollHeight;
-  }
-  
-  // Add blinking cursor at the end
-  const cursorDiv = document.createElement('div');
-  cursorDiv.innerHTML = '<span class="term-cursor"></span>';
-  termBody.appendChild(cursorDiv);
-}
-
-const termObserver = new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting) {
-    runTerminalDemo();
-    termObserver.disconnect();
-  }
-}, { threshold: 0.5 });
-
-termObserver.observe(document.getElementById('terminalWindow'));
-</script>
 </body>
 </html>
